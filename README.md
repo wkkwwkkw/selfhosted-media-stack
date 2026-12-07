@@ -84,7 +84,7 @@ LinuxServer 镜像的 WebUI 端口要在 `WEBUI_PORT` 里声明，并且和 port
 
 ## 说明
 
-这套配置是长期在家自用的最小组合，不包含任何私有分发服务。转码参数、播放器选择、片源管理这些经验整理在 [4k520.cn](https://www.4k520.cn)，有兴趣可以去翻。
+这套配置是长期在家自用的最小组合，不包含任何私有分发服务。转码参数、播放器选择、片源管理这些经验整理在 [4k520.cn 的 Emby 影库专区](https://www.4k520.cn/emby?utm_source=github&utm_medium=readme)，有兴趣可以去翻。
 
 ## License
 
