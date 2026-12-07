@@ -1,0 +1,5 @@
+media/
+config/
+qbittorrent/
+filebrowser.db
+.env

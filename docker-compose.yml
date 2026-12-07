@@ -1,0 +1,48 @@
+services:
+  emby:
+    image: emby/embyserver:latest
+    container_name: emby
+    network_mode: host
+    environment:
+      - UID=${PUID:-1000}
+      - GID=${PGID:-1000}
+      - GIDLIST=${GIDLIST:-44,109}
+      - TZ=${TZ:-Asia/Shanghai}
+    volumes:
+      - ./config:/config
+      - ./media:/mnt/media
+    devices:
+      # Intel/AMD 核显硬件转码；没有核显就删掉这一段
+      - /dev/dri:/dev/dri
+    restart: unless-stopped
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Asia/Shanghai}
+      - WEBUI_PORT=${QBT_PORT:-8080}
+    volumes:
+      - ./qbittorrent:/config
+      - ./media/downloads:/downloads
+    ports:
+      - "${QBT_PORT:-8080}:${QBT_PORT:-8080}"
+      - "6881:6881"
+      - "6881:6881/udp"
+    restart: unless-stopped
+
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Asia/Shanghai}
+    volumes:
+      - ./media:/srv
+      - ./filebrowser.db:/database.db
+    ports:
+      - "${FB_PORT:-8081}:80"
+    restart: unless-stopped
